@@ -1,8 +1,9 @@
 """Hello New Home HQ: public site + partner portal + admin panel in one FastAPI app."""
 from __future__ import annotations
 
+import asyncio
 import re
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -15,7 +16,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import config
 from .seed import seed
-from .services import kit
+from .services import growth_hq_sync, kit
 from .services.times import fmt_uk
 
 APP_DIR = Path(__file__).resolve().parent
@@ -79,7 +80,14 @@ PAGES = load_pages()
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     seed(quiet=False)
-    yield
+    task = asyncio.create_task(growth_hq_sync.polling()) if growth_hq_sync.configured() else None
+    try:
+        yield
+    finally:
+        if task:
+            task.cancel()
+            with suppress(asyncio.CancelledError):
+                await task
 
 
 app = FastAPI(title="Hello New Home HQ", lifespan=lifespan, docs_url=None, redoc_url=None)

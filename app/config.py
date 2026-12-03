@@ -49,6 +49,9 @@ PARTNER_TOKEN_KEYPROPERTIES = os.environ.get("HNH_PARTNER_TOKEN_KEYPROPERTIES", 
 # Resend button). The token is never stored, logged or printed.
 ORDRIS_BASE_URL = os.environ.get("ORDRIS_BASE_URL", "").strip().rstrip("/")
 ORDRIS_PARTNER_TOKEN_HNH = os.environ.get("ORDRIS_PARTNER_TOKEN_HNH", "").strip()
+# Separate credential for enquiry delivery into the Hello New Home CRM workspace.
+GROWTH_HQ_CRM_ORIGIN = os.environ.get("HNH_GROWTH_HQ_CRM_ORIGIN", "").strip().rstrip("/")
+GROWTH_HQ_CRM_SECRET = os.environ.get("HNH_GROWTH_HQ_CRM_SECRET", "").strip()
 SESSION_COOKIE = "hnh_session"
 SESSION_MAX_AGE = int(os.environ.get("SESSION_MAX_AGE", 60 * 60 * 24 * 14))   # 14 days
 SECURE_COOKIES = os.environ.get("SECURE_COOKIES", "1" if BASE_URL.startswith("https") else "0") == "1"
